@@ -1,0 +1,94 @@
+# Angular Dynamic Form with Multi-Tab State Management
+
+A dynamic Angular application that generates and manages forms dynamically from JSON schemas, organized into two independent tabs, each preserving its own state even after tab switches or page reloads.
+
+This project demonstrates the use of:
+- Reactive Forms
+- Dynamic Form Rendering
+- Change Detection Optimization (OnPush)
+- Scalable State Management using BehaviorSubject
+- Local Storage Persistence
+- Angular Material UI Components
+
+
+# Features
+
+*Dynamic Form
+- Renders any form dynamically from a provided JSON schema.
+- Supports multiple field types (text, email, password, number, checkbox, textarea, select).
+- Handles validation automatically (required, minLength, maxLength, pattern, etc.).
+
+*Multi-Tab Interface
+- Two separate tabs:  
+  - User Registration (Form A)  
+  - Login Form (Form B)
+- Each form maintains its state independently using a centralized store.
+
+*State Management
+- Centralized FormStateService built with BehaviorSubject.
+- Saves and restores data per tab.
+- Auto-persistence in localStorage — values remain even after page reload.
+
+*Performance Optimization
+- Uses ChangeDetectionStrategy.OnPush to avoid unnecessary re-renders.
+- Efficient and scalable architecture for large form schemas.
+
+*User Experience
+- Snackbar notifications on successful submission.
+- Responsive design for all screen sizes.
+- Clean UI with Angular Material components.
+
+
+# Architecture Overview
+
+src/
+ ├── app/
+ │   ├── components/
+ │   │    ├── dynamic-form/
+ │   │    │    ├── dynamic-form.ts
+ │   │    │    ├── dynamic-form.html
+ │   │    │    └── dynamic-form.css
+ │   │    └── form-tabs/
+ │   │         ├── form-tabs.ts
+ │   │         ├── form-tabs.html
+ │   │         └── form-tabs.css
+ │   ├── models/
+ │   │    └── form-field.model.ts
+ │   ├── schemas/
+ │   │    ├── form-a.schema.ts
+ │   │    └── form-b.schema.ts
+ │   ├── services/
+ │   │    └── form-state.service.ts
+ │   ├── app.module.ts
+ │   └── app.html / .css
+ 
+# Tech Stack
+
+| Technology           | Purpose |
+|----------------------|---------|
+| Angular 20           | Frontend framework |
+| Angular Material     | UI Components |
+| Reactive Forms       | Form control and validation |
+| RxJS BehaviorSubject | Lightweight state management |
+| TypeScript           | Type-safe coding |
+
+
+# Installation and Setup
+
+Follow these steps to set up the project in your IDE.
+
+# Prerequisites
+
+Make sure you have the following installed:
+
+| Tool    | Version |
+|---------|----------|
+| Node.js |  v22.20.0 |
+| npm | 11.6.2 |
+| Angular CLI |  20.3.9 |
+
+Check versions with:
+
+node -v
+npm -v
+ng version

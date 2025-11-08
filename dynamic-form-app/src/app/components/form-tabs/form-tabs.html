@@ -1,0 +1,22 @@
+<div class="tabs-container">
+    <h1>Dynamic Form</h1> <br>
+
+    <mat-tab-group [(selectedIndex)]="selectedTabIndex" (selectedIndexChange)="onTabChange($event)"
+        animationDuration="300ms">
+        <mat-tab label="User Registration">
+            <div class="tab-content">
+                <h2>User Registration Form</h2>
+                <app-dynamic-form [schema]="formASchema" [initialValues]="formAData"
+                    (formSubmit)="onFormASubmit($event)" (formChange)="onFormAChange($event)"></app-dynamic-form>
+            </div>
+        </mat-tab>
+
+        <mat-tab label="Login Form">
+            <div class="tab-content">
+                <h2>Login Form</h2>
+                <app-dynamic-form [schema]="formBSchema" [initialValues]="formBData"
+                    (formSubmit)="onFormBSubmit($event)" (formChange)="onFormBChange($event)"></app-dynamic-form>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+</div>
